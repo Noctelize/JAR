@@ -58,6 +58,17 @@ jobs:
               p.write_text(s)
           PY
 
+      
+      - name: Fix Kotlin text
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("source/JAR-Android/app/src/main/java/com/liza/jar/MainActivity.kt")
+          s = p.read_text()
+          s = s.replace('Text("Твои идеи\nв уютных баночках"', 'Text("Твои идеи\\nв уютных баночках"')
+          p.write_text(s)
+          PY
+
       - name: Build APK
         run: |
           gradle -p source/JAR-Android assembleDebug
